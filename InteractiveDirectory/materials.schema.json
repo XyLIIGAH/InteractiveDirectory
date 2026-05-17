@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/spravochnik/materials.schema.json",
+  "title": "Materials database",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dielectrics", "conductors"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Версия формата файла; при смене формата увеличить и обновить приложение."
+    },
+    "dielectrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "epsilon_r", "tan_delta"],
+        "additionalProperties": true,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "epsilon_r": { "type": "number", "exclusiveMinimum": 0 },
+          "tan_delta": { "type": "number", "minimum": 0 },
+          "mu_r": { "type": "number", "exclusiveMinimum": 0 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "conductors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "conductivity"],
+        "additionalProperties": true,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "conductivity": { "type": "number", "exclusiveMinimum": 0 },
+          "resistivity": { "type": "number", "exclusiveMinimum": 0 },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
